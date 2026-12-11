@@ -1,5 +1,10 @@
 # Change log
 
+## Unreleased
+
+- Register canonical HowlProject placement and check it in CI.
+
+
 ## Browser workflow repair
 
 - Select the JavaScript build target explicitly for the HowlFrame frontend and grant browser API requests the host's network capability.
