@@ -10,6 +10,12 @@ It does not reside inside the HowlFrame tree or fake HowlFrame execution with ha
 
 ---
 
+## Project planning
+
+The root `.howlproject` marker identifies HowlNotes' canonical plan in the
+Howl workspace. This repository retains the app's documentation and
+verification evidence.
+
 ## Verified HowlFrame Revision
 
 HowlNotes is tested and verified against:

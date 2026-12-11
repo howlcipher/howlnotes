@@ -14,6 +14,11 @@ jobs:
       - name: Check out HowlNotes repository
         uses: actions/checkout@v4
 
+      - name: Check canonical planning placement
+        run: |
+          test "$(cat .howlproject)" = "howlnotes"
+          test ! -e ROADMAP.md
+
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
