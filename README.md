@@ -21,8 +21,8 @@ verification evidence.
 HowlNotes is tested and verified against:
 
 * **Repository:** `howlcipher/howlframe`
-* **Pinned Revision:** `7631ce5d4008534ef681f35c3436922507d3f441`
-* **HowlFrame Version:** `0.1.0` (HFBC Format v1)
+* **Pinned Revision:** `9961a3c0cfef9445bebf3c424b7d1706c90f41af` (`v0.4.0` tag)
+* **HowlFrame Version:** `0.4.0` (HFBC format 2)
 
 ---
 
@@ -30,10 +30,10 @@ HowlNotes is tested and verified against:
 
 * **Full Notes CRUD:** View, create, edit, and delete notes.
 * **Native State Persistence:** Notes are saved to disk (`file://data/notes.json`) and survive application restarts.
-* **Capability-Enforced Runtime:** The backend executes inside the HowlFrame Bytecode VM under strict runner-granted capabilities (`network,database,filesystem`).
+* **Capability-Enforced Runtime:** The backend executes inside the HowlFrame Bytecode VM under strict runner-granted capabilities (`network,database,filesystem`). Each route declares its least-privilege grants, and the runner must hold `network`, `database`, and `filesystem`.
 * **Input Validation & Error Handling:** Handles malformed JSON, empty fields, oversized notes, and nonexistent records.
 * **Restrained Vanilla UI:** Responsive, clean interface compiled from HowlFrame `web_app` DSL to vanilla browser JavaScript.
-* **Automated Verification:** Native tests assert network startup denial and database/filesystem denial for reads and writes, CRUD, process-restart persistence and compilation. Chromium tests cover the browser workflow and inert stored HTML.
+* **Automated Verification:** Native tests assert startup capability denial for missing network, database, or filesystem grants with unchanged store, CRUD, process-restart persistence and compilation. Chromium tests cover the browser workflow and inert stored HTML.
 
 ---
 
@@ -63,7 +63,7 @@ Native File-Backed Store (file://data/notes.json)
 * Git
 
 ### 1. Bootstrap
-Resolve and build the HowlFrame compiler toolchain from the verified immutable revision above (the older `v0.1.0` tag lacks backend constructs used by this app):
+Resolve and build the HowlFrame compiler toolchain from the verified immutable revision above (the `v0.4.0` release tag commit):
 ```bash
 ./scripts/bootstrap.sh
 ```
@@ -78,7 +78,7 @@ Compile HowlFrame source files:
 ```
 * Compiles `app/backend.howl` -> `build/backend.hfbc` (standalone bytecode)
 * Compiles `app/frontend.howl` -> `static/app.js` with `build --target=js` (browser client)
-* The HTML host grants only `network` to the generated browser client.
+* On http or https pages, the HTML host grants the generated browser client only `network:fetch=<page host>:<effective port>`. HowlFrame grants have no scheme, so the same host and port are also reachable over the other scheme. Other schemes, such as `file://`, get no fetch grant.
 
 ### 3. Run
 Start the HowlNotes server:
@@ -98,7 +98,7 @@ Run the automated E2E test suite:
 
 Tests cover:
 * Compilation and AST validation
-* Network startup denial; database/filesystem HTTP 500 `CAPABILITY_DENIED` diagnostics for both GET and POST, unchanged store, and a healthy server after rejection
+* Startup capability denial: missing `network` fails with `CAPABILITY_DENIED`; missing `database` or `filesystem` fails route registration (`HTTP_ROUTE`) with structured `CAPABILITY_DENIED` diagnostics and leaves the store unchanged
 * Complete CRUD lifecycle
 * Input validation & error responses (400, 404)
 * Static asset delivery

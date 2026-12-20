@@ -121,7 +121,7 @@
                       (catch parse_err
                         (call set_status "Server error while saving note" "true")
                       )
-                      (let (err_msg (map_get json_resp "error"))
+                      (let (err_msg (if (is_nil (map_get json_resp "id")) (if (is_nil (map_get json_resp "error")) "Unexpected server response" (if (= (map_get json_resp "error") "") "Unexpected server response" (map_get json_resp "error"))) (if (= (map_get json_resp "id") "") (if (is_nil (map_get json_resp "error")) "Unexpected server response" (if (= (map_get json_resp "error") "") "Unexpected server response" (map_get json_resp "error"))) "")))
                         (if (!= err_msg "")
                           (call set_status err_msg "true")
                           (do
@@ -188,7 +188,7 @@
                       (catch parse_err
                         (call set_status "Server error while updating note" "true")
                       )
-                      (let (err_msg (map_get json_resp "error"))
+                      (let (err_msg (if (is_nil (map_get json_resp "id")) (if (is_nil (map_get json_resp "error")) "Unexpected server response" (if (= (map_get json_resp "error") "") "Unexpected server response" (map_get json_resp "error"))) (if (= (map_get json_resp "id") id) "" (if (is_nil (map_get json_resp "error")) "Unexpected server response" (if (= (map_get json_resp "error") "") "Unexpected server response" (map_get json_resp "error"))))))
                         (if (!= err_msg "")
                           (call set_status err_msg "true")
                           (do
@@ -221,7 +221,7 @@
             (catch parse_err
               (call set_status "Server error while deleting note" "true")
             )
-            (let (err_msg (map_get json_resp "error"))
+            (let (err_msg (if (is_nil (map_get json_resp "deleted")) (if (is_nil (map_get json_resp "error")) "Unexpected server response" (if (= (map_get json_resp "error") "") "Unexpected server response" (map_get json_resp "error"))) (if (= (map_get json_resp "deleted") id) "" (if (is_nil (map_get json_resp "error")) "Unexpected server response" (if (= (map_get json_resp "error") "") "Unexpected server response" (map_get json_resp "error"))))))
               (if (!= err_msg "")
                 (call set_status err_msg "true")
                 (do

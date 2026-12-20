@@ -105,6 +105,17 @@ func TestHowlFrameCompilation(t *testing.T) {
 	backendFile := filepath.Join(repoRoot, "app", "backend.howl")
 	frontendFile := filepath.Join(repoRoot, "app", "frontend.howl")
 
+	t.Run("VerifyHowlFrameVersion", func(t *testing.T) {
+		cmd := exec.Command(bin, "--version")
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Fatalf("howlframe --version failed: %v, out: %s", err, string(out))
+		}
+		if !strings.Contains(string(out), "HowlFrame 0.4.") {
+			t.Fatalf("expected HowlFrame 0.4.x version output, got: %s", string(out))
+		}
+	})
+
 	t.Run("ValidateBackend", func(t *testing.T) {
 		cmd := exec.Command(bin, "-validate", backendFile)
 		out, err := cmd.CombinedOutput()
@@ -168,54 +179,30 @@ func TestCapabilityDenial(t *testing.T) {
 			if err != nil && !os.IsNotExist(err) {
 				t.Fatalf("read store before denial: %v", err)
 			}
-			_, cleanup := startServer(t, bin, tc.grants, "8088")
-			defer cleanup()
-			client := &http.Client{Timeout: 2 * time.Second}
-			for _, method := range []string{http.MethodGet, http.MethodPost} {
-				req, err := http.NewRequest(method, "http://localhost:8088/api/notes", strings.NewReader(`{"content":"must not persist without grant"}`))
-				if err != nil {
-					t.Fatal(err)
-				}
-				req.Header.Set("Content-Type", "application/json")
-				resp, err := client.Do(req)
-				if err != nil {
-					t.Fatalf("%s expected structured HTTP denial, got transport error: %v", method, err)
-				}
-				body, readErr := io.ReadAll(resp.Body)
-				resp.Body.Close()
-				if readErr != nil {
-					t.Fatalf("read %s denial: %v", method, readErr)
-				}
-				if resp.StatusCode != http.StatusInternalServerError {
-					t.Fatalf("%s without %s expected HTTP 500 capability denial, got %d: %s", method, tc.missing, resp.StatusCode, body)
-				}
-				var diagnostic struct {
-					Phase   string `json:"phase"`
-					Code    string `json:"code"`
-					Opcode  string `json:"opcode"`
-					Message string `json:"message"`
-				}
-				if err := json.Unmarshal(body, &diagnostic); err != nil {
-					t.Fatalf("%s denial must be structured JSON: %v; body: %s", method, err, body)
-				}
-				if diagnostic.Phase != "runtime" || diagnostic.Code != "CAPABILITY_DENIED" || diagnostic.Opcode != "STORE_OPEN" || diagnostic.Message != "capability denied: "+tc.missing {
-					t.Fatalf("%s unexpected denial diagnostic: %+v", method, diagnostic)
-				}
+			cmd := exec.Command(bin, "-run-bc", "-allow-caps", tc.grants, bcFile)
+			cmd.Dir = repoRoot
+			out, err := cmd.CombinedOutput()
+			if err == nil {
+				t.Fatalf("expected startup failure without %s capability, got success", tc.missing)
+			}
+			var diagnostic struct {
+				Phase   string `json:"phase"`
+				Code    string `json:"code"`
+				Opcode  string `json:"opcode"`
+				Message string `json:"message"`
+			}
+			if err := json.Unmarshal(bytes.TrimSpace(out), &diagnostic); err != nil {
+				t.Fatalf("denial without %s must be structured JSON: %v; output: %s", tc.missing, err, string(out))
+			}
+			if diagnostic.Phase != "runtime" || diagnostic.Code != "CAPABILITY_DENIED" || diagnostic.Opcode != "HTTP_ROUTE" || diagnostic.Message != "capability denied: route: child requested a grant the parent does not hold" {
+				t.Fatalf("unexpected denial diagnostic without %s: %+v", tc.missing, diagnostic)
 			}
 			after, err := os.ReadFile(dataFile)
 			if err != nil && !os.IsNotExist(err) {
 				t.Fatalf("read store after denial: %v", err)
 			}
 			if beforeExists != (err == nil) || !bytes.Equal(before, after) {
-				t.Fatal("denied requests changed the persistent store")
-			}
-			resp, err := client.Get("http://localhost:8088/api/health")
-			if err != nil {
-				t.Fatalf("server did not survive denied requests: %v", err)
-			}
-			resp.Body.Close()
-			if resp.StatusCode != http.StatusOK {
-				t.Fatalf("health after denied requests: expected 200, got %d", resp.StatusCode)
+				t.Fatal("denied startup changed the persistent store")
 			}
 		})
 	}
