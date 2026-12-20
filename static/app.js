@@ -829,18 +829,42 @@ let req_body = howlFrameEncodeJSON({"content": content});
 {
 let err_msg = (await (async () => {
 //line frontend.howl:124
-if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
-//line frontend.howl:124
 if ((howlFrameMapGet(json_resp, "id") === null || howlFrameMapGet(json_resp, "id") === undefined)) {
+//line frontend.howl:124
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
 //line frontend.howl:124
 return "Unexpected server response";
 } else {
 //line frontend.howl:124
-return "";
-}
+if (howlFrameEq(howlFrameMapGet(json_resp, "error"), "")) {
+//line frontend.howl:124
+return "Unexpected server response";
 } else {
 //line frontend.howl:124
 return howlFrameMapGet(json_resp, "error");
+}
+}
+} else {
+//line frontend.howl:124
+if (howlFrameEq(howlFrameMapGet(json_resp, "id"), "")) {
+//line frontend.howl:124
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
+//line frontend.howl:124
+return "Unexpected server response";
+} else {
+//line frontend.howl:124
+if (howlFrameEq(howlFrameMapGet(json_resp, "error"), "")) {
+//line frontend.howl:124
+return "Unexpected server response";
+} else {
+//line frontend.howl:124
+return howlFrameMapGet(json_resp, "error");
+}
+}
+} else {
+//line frontend.howl:124
+return "";
+}
 }
 })());
 //line frontend.howl:125
@@ -968,18 +992,42 @@ let req_body = howlFrameEncodeJSON({"id": id, "content": content});
 {
 let err_msg = (await (async () => {
 //line frontend.howl:191
-if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
-//line frontend.howl:191
 if ((howlFrameMapGet(json_resp, "id") === null || howlFrameMapGet(json_resp, "id") === undefined)) {
+//line frontend.howl:191
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
 //line frontend.howl:191
 return "Unexpected server response";
 } else {
 //line frontend.howl:191
-return "";
-}
+if (howlFrameEq(howlFrameMapGet(json_resp, "error"), "")) {
+//line frontend.howl:191
+return "Unexpected server response";
 } else {
 //line frontend.howl:191
 return howlFrameMapGet(json_resp, "error");
+}
+}
+} else {
+//line frontend.howl:191
+if (howlFrameEq(howlFrameMapGet(json_resp, "id"), id)) {
+//line frontend.howl:191
+return "";
+} else {
+//line frontend.howl:191
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
+//line frontend.howl:191
+return "Unexpected server response";
+} else {
+//line frontend.howl:191
+if (howlFrameEq(howlFrameMapGet(json_resp, "error"), "")) {
+//line frontend.howl:191
+return "Unexpected server response";
+} else {
+//line frontend.howl:191
+return howlFrameMapGet(json_resp, "error");
+}
+}
+}
 }
 })());
 //line frontend.howl:192
@@ -1050,18 +1098,42 @@ let req_body = howlFrameEncodeJSON({"id": id});
 {
 let err_msg = (await (async () => {
 //line frontend.howl:224
-if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
-//line frontend.howl:224
 if ((howlFrameMapGet(json_resp, "deleted") === null || howlFrameMapGet(json_resp, "deleted") === undefined)) {
+//line frontend.howl:224
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
 //line frontend.howl:224
 return "Unexpected server response";
 } else {
 //line frontend.howl:224
-return "";
-}
+if (howlFrameEq(howlFrameMapGet(json_resp, "error"), "")) {
+//line frontend.howl:224
+return "Unexpected server response";
 } else {
 //line frontend.howl:224
 return howlFrameMapGet(json_resp, "error");
+}
+}
+} else {
+//line frontend.howl:224
+if (howlFrameEq(howlFrameMapGet(json_resp, "deleted"), id)) {
+//line frontend.howl:224
+return "";
+} else {
+//line frontend.howl:224
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
+//line frontend.howl:224
+return "Unexpected server response";
+} else {
+//line frontend.howl:224
+if (howlFrameEq(howlFrameMapGet(json_resp, "error"), "")) {
+//line frontend.howl:224
+return "Unexpected server response";
+} else {
+//line frontend.howl:224
+return howlFrameMapGet(json_resp, "error");
+}
+}
+}
 }
 })());
 //line frontend.howl:225
