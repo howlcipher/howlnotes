@@ -827,7 +827,16 @@ let req_body = howlFrameEncodeJSON({"content": content});
 	} else {
 		//line frontend.howl:124
 {
-let err_msg = howlFrameMapGet(json_resp, "error");
+let err_msg = (await (async () => {
+//line frontend.howl:124
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
+//line frontend.howl:124
+return "";
+} else {
+//line frontend.howl:124
+return howlFrameMapGet(json_resp, "error");
+}
+})());
 //line frontend.howl:125
 if ((!howlFrameEq(err_msg, ""))) {
 //line frontend.howl:126
@@ -951,7 +960,16 @@ let req_body = howlFrameEncodeJSON({"id": id, "content": content});
 	} else {
 		//line frontend.howl:191
 {
-let err_msg = howlFrameMapGet(json_resp, "error");
+let err_msg = (await (async () => {
+//line frontend.howl:191
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
+//line frontend.howl:191
+return "";
+} else {
+//line frontend.howl:191
+return howlFrameMapGet(json_resp, "error");
+}
+})());
 //line frontend.howl:192
 if ((!howlFrameEq(err_msg, ""))) {
 //line frontend.howl:193
@@ -1018,7 +1036,16 @@ let req_body = howlFrameEncodeJSON({"id": id});
 	} else {
 		//line frontend.howl:224
 {
-let err_msg = howlFrameMapGet(json_resp, "error");
+let err_msg = (await (async () => {
+//line frontend.howl:224
+if ((howlFrameMapGet(json_resp, "error") === null || howlFrameMapGet(json_resp, "error") === undefined)) {
+//line frontend.howl:224
+return "";
+} else {
+//line frontend.howl:224
+return howlFrameMapGet(json_resp, "error");
+}
+})());
 //line frontend.howl:225
 if ((!howlFrameEq(err_msg, ""))) {
 //line frontend.howl:226
