@@ -20,28 +20,28 @@
     )
   )
 
-  (route "/" (lambda (req)
+  (route "/" (grants "filesystem") (lambda (req)
     (do
       (res_header "Content-Type" "text/html; charset=utf-8")
       (res 200 "text/html" (read_file "static/index.html"))
     )
   ))
 
-  (route "/index.html" (lambda (req)
+  (route "/index.html" (grants "filesystem") (lambda (req)
     (do
       (res_header "Content-Type" "text/html; charset=utf-8")
       (res 200 "text/html" (read_file "static/index.html"))
     )
   ))
 
-  (route "/app.css" (lambda (req)
+  (route "/app.css" (grants "filesystem") (lambda (req)
     (do
       (res_header "Content-Type" "text/css; charset=utf-8")
       (res 200 "text/css" (read_file "static/app.css"))
     )
   ))
 
-  (route "/app.js" (lambda (req)
+  (route "/app.js" (grants "filesystem") (lambda (req)
     (do
       (res_header "Content-Type" "application/javascript; charset=utf-8")
       (res 200 "application/javascript" (read_file "static/app.js"))
@@ -60,7 +60,7 @@
     )
   ))
 
-  (route "/api/notes" (lambda (req)
+  (route "/api/notes" (grants "database" "filesystem") (lambda (req)
     (do
       (res_header "Access-Control-Allow-Origin" "*")
       (res_header "Access-Control-Allow-Methods" "GET, POST, PUT, DELETE, OPTIONS")
@@ -217,7 +217,7 @@
     )
   ))
 
-  (route "/api/notes/list" (lambda (req)
+  (route "/api/notes/list" (grants "database" "filesystem") (lambda (req)
     (do
       (res_header "Access-Control-Allow-Origin" "*")
       (res_header "Access-Control-Allow-Methods" "GET, POST, OPTIONS")
@@ -251,7 +251,7 @@
     )
   ))
 
-  (route "/api/notes/get" (lambda (req)
+  (route "/api/notes/get" (grants "database" "filesystem") (lambda (req)
     (do
       (res_header "Access-Control-Allow-Origin" "*")
       (res_header "Access-Control-Allow-Methods" "POST, OPTIONS")
@@ -281,7 +281,7 @@
     )
   ))
 
-  (route "/api/notes/create" (lambda (req)
+  (route "/api/notes/create" (grants "database" "filesystem") (lambda (req)
     (do
       (res_header "Access-Control-Allow-Origin" "*")
       (res_header "Access-Control-Allow-Methods" "POST, OPTIONS")
@@ -328,7 +328,7 @@
     )
   ))
 
-  (route "/api/notes/update" (lambda (req)
+  (route "/api/notes/update" (grants "database" "filesystem") (lambda (req)
     (do
       (res_header "Access-Control-Allow-Origin" "*")
       (res_header "Access-Control-Allow-Methods" "POST, PUT, OPTIONS")
@@ -375,7 +375,7 @@
     )
   ))
 
-  (route "/api/notes/delete" (lambda (req)
+  (route "/api/notes/delete" (grants "database" "filesystem") (lambda (req)
     (do
       (res_header "Access-Control-Allow-Origin" "*")
       (res_header "Access-Control-Allow-Methods" "POST, DELETE, OPTIONS")

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Support HowlFrame 0.4.0: declare least-privilege per-route capability grants in `app/backend.howl`, update capability-denial E2E tests for fail-closed `HTTP_ROUTE` startup enforcement, pin `scripts/bootstrap.sh` to the `v0.4.0` tag commit (`9961a3c0cfef9445bebf3c424b7d1706c90f41af`), and require HowlFrame 0.4.x.
 - Register canonical HowlProject placement and check it in CI.
 
 

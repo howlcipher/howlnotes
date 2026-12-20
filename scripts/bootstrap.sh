@@ -6,7 +6,8 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BIN_DIR="${REPO_ROOT}/bin"
 DEPS_DIR="${REPO_ROOT}/.deps"
 
-PINNED_HOWLFRAME_REVISION="7631ce5d4008534ef681f35c3436922507d3f441"
+# Pinned to the HowlFrame v0.4.0 release tag commit.
+PINNED_HOWLFRAME_REVISION="9961a3c0cfef9445bebf3c424b7d1706c90f41af"
 
 mkdir -p "${BIN_DIR}" "${DEPS_DIR}"
 
@@ -44,11 +45,11 @@ if [[ -n "${HOWLFRAME_SRC}" ]]; then
   )
 fi
 
-echo "==> Verifying HowlFrame binary and minimum version..."
+echo "==> Verifying HowlFrame binary and version..."
 VERSION_OUT="$("${BIN_DIR}/howlframe" --version)"
 echo "${VERSION_OUT}"
-if ! echo "${VERSION_OUT}" | grep -q "HowlFrame 0.1."; then
-  echo "ERROR: HowlFrame binary version incompatible; requires >= 0.1.0" >&2
+if ! echo "${VERSION_OUT}" | grep -q "HowlFrame 0\.4\."; then
+  echo "ERROR: HowlFrame binary version incompatible; requires HowlFrame 0.4.x" >&2
   exit 1
 fi
 echo "==> HowlFrame bootstrap complete. Binary at ${BIN_DIR}/howlframe"
