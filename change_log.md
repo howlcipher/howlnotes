@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Browser on HowlFrame 0.4.0: grant `fetch` only to the page's own origin (`network:fetch=` + `location.host`; coarse `network` no longer allows fetch), and treat a missing `error` field in save, update and delete responses as success, so the list refreshes after a change.
+- Browser on HowlFrame 0.4.0: coarse `network` no longer allows `fetch`, so on http or https pages the host grants `network:fetch=` for the page's host and effective port only (HowlFrame grants have no scheme). Save, update and delete now count as successful only when the response carries the expected `id` or `deleted` field; a missing field is shown as an unexpected server response, because 0.4.0 returns nil for missing fields.
 - Support HowlFrame 0.4.0: declare least-privilege per-route capability grants in `app/backend.howl`, update capability-denial E2E tests for fail-closed `HTTP_ROUTE` startup enforcement, pin `scripts/bootstrap.sh` to the `v0.4.0` tag commit (`9961a3c0cfef9445bebf3c424b7d1706c90f41af`), and require HowlFrame 0.4.x.
 - Register canonical HowlProject placement and check it in CI.
 

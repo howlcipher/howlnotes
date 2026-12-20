@@ -78,7 +78,7 @@ Compile HowlFrame source files:
 ```
 * Compiles `app/backend.howl` -> `build/backend.hfbc` (standalone bytecode)
 * Compiles `app/frontend.howl` -> `static/app.js` with `build --target=js` (browser client)
-* The HTML host grants only `network` to the generated browser client.
+* On http or https pages, the HTML host grants the generated browser client only `network:fetch=<page host>:<effective port>`. HowlFrame grants have no scheme, so the same host and port are also reachable over the other scheme. Other schemes, such as `file://`, get no fetch grant.
 
 ### 3. Run
 Start the HowlNotes server:

@@ -65,7 +65,7 @@
   </div>
 
   <!-- The browser host grants only the network capability needed by the API client. -->
-  <script>globalThis.HOWLFRAME_ALLOW_CAPS = "network:fetch=" + location.host;</script>
+  <script>(function () { var p = location.protocol; globalThis.HOWLFRAME_ALLOW_CAPS = (p === "http:" || p === "https:") ? "network:fetch=" + location.hostname + ":" + (location.port || (p === "https:" ? "443" : "80")) : ""; })();</script>
   <script src="/app.js"></script>
 </body>
 </html>
